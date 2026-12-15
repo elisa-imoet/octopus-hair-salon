@@ -143,7 +143,7 @@
 
 <footer>
   <div class="message" id="message">Click anything that looks different in either picture.</div>
-  <div class="keys"><kbd>←↑↓→</kbd> move ring · <kbd>Enter</kbd> guess · <kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>1</kbd>/<kbd>2</kbd> level</div>
+  <div class="keys"><kbd>←↑↓→</kbd> move ring · <kbd>Enter</kbd> guess · <kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>M</kbd> mute · <kbd>1</kbd>/<kbd>2</kbd> level</div>
 </footer>
 
 <div class="overlay" id="overlay">
@@ -787,6 +787,11 @@ document.addEventListener("keydown", (event) => {
     guess(state.cursor.x, state.cursor.y, state.cursorPanel);
   else if (event.key.toLowerCase() === "h") hint();
   else if (event.key.toLowerCase() === "r") start(state.level);
+  else if (event.key.toLowerCase() === "m") {
+    state.sound = !state.sound;
+    $("soundBtn").textContent = state.sound ? "🔊 Sound on" : "🔇 Sound off";
+    if (state.sound) tone(880, 0, 0.15);
+  }
   else if (event.key === "1") start(0);
   else if (event.key === "2") start(1);
 });
