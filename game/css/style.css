@@ -1,0 +1,68 @@
+/* Octavia's Grand Tour — layout, HUD, panels, markers, banner */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2b6cb0, #12263f 70%);
+  color: #fff7e6; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+}
+#stage { width: 1240px; max-width: 98vw; padding: 14px 10px 10px; }
+#hud { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+#brand { display: flex; align-items: center; gap: 12px; }
+#logo { font-size: 46px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
+h1 { font-size: 31px; letter-spacing: .4px; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+#level-name { font-size: 16px; color: #ffd97a; font-weight: 700; }
+#counters { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.pill {
+  background: rgba(255,255,255,.13); border: 2px solid rgba(255,255,255,.35);
+  border-radius: 999px; padding: 6px 14px; font-size: 16px; font-weight: 600;
+}
+.pill strong { color: #ffd97a; font-size: 18px; }
+#hearts-pill { color: #ff7b93; letter-spacing: 3px; }
+#timer-wrap { width: 100%; display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+#timer-label { font-size: 19px; font-weight: 800; min-width: 92px; }
+#timer-track { flex: 1; height: 14px; background: rgba(0,0,0,.4); border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,.4); }
+#timer-bar { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #38d39f, #ffd97a); transition: width .25s linear; }
+#timer-bar.low { background: linear-gradient(90deg, #ff5964, #ffb35c); }
+#panels { position: relative; display: flex; gap: 16px; margin-top: 12px; }
+.panel { flex: 1; background: #fff7e6; border-radius: 18px; padding: 8px 8px 4px; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+.panel figcaption { color: #274156; font-weight: 800; font-size: 15px; text-align: center; padding: 2px 0 6px; letter-spacing: 1.5px; text-transform: uppercase; }
+.scene svg { display: block; width: 100%; height: auto; border-radius: 12px; cursor: crosshair; }
+.scene .hit { fill: transparent; cursor: pointer; }
+.marker { fill: none; stroke: #ff5964; stroke-width: 6; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); animation: pop .45s cubic-bezier(.2,1.6,.4,1); transform-origin: center; transform-box: fill-box; }
+.marker-tick { fill: #ff5964; font-size: 30px; font-weight: 900; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5; }
+@keyframes pop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.hint-ring { fill: none; stroke: #ffd700; stroke-width: 6; stroke-dasharray: 10 8; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+.cursor-ring { fill: none; stroke: #ffd700; stroke-width: 5; stroke-dasharray: 12 7; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+.miss-x { fill: #274156; font-size: 34px; font-weight: 900; text-anchor: middle; opacity: .75; }
+.shake { animation: shake .35s; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+#banner {
+  position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(10, 30, 52, .78); border-radius: 18px; z-index: 5; padding: 20px;
+}
+#banner[hidden] { display: none; }
+#banner h2 { font-size: 46px; color: #ffd97a; text-shadow: 0 3px 0 rgba(0,0,0,.4); }
+#banner p { font-size: 20px; max-width: 640px; }
+#banner .stars { font-size: 44px; letter-spacing: 8px; color: #ffd700; }
+#banner button, #buttons button {
+  font: inherit; font-weight: 800; border: 0; border-radius: 999px; cursor: pointer;
+  padding: 10px 22px; background: linear-gradient(180deg, #ffb35c, #ff7b54); color: #fff;
+  box-shadow: 0 4px 0 #c74b2e, 0 8px 16px rgba(0,0,0,.35);
+}
+#banner button:active, #buttons button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c74b2e; }
+#controls { display: flex; align-items: center; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+#level-dots { display: flex; gap: 7px; }
+.dot {
+  width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55);
+  background: rgba(255,255,255,.14); color: #fff7e6; font: inherit; font-weight: 800; cursor: pointer;
+}
+.dot.active { background: #ffd97a; color: #274156; border-color: #ffd97a; }
+.dot.done { background: #38d39f; color: #0c2b21; border-color: #38d39f; }
+#message { flex: 1; min-width: 260px; font-size: 16px; color: #d9ecff; }
+#buttons { display: flex; gap: 9px; }
+#buttons button { font-size: 16px; }
+.confetti { position: absolute; width: 10px; height: 16px; z-index: 6; pointer-events: none; animation: fall 2.4s ease-in forwards; }
+@keyframes fall { to { transform: translateY(560px) rotate(720deg); opacity: 0; } }
